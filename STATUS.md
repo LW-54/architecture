@@ -4,24 +4,24 @@ title: Redesign Program Live Status Dashboard
 type: status
 status: active
 created: 2026-11-23
-updated: 2026-11-26
+updated: 2026-11-27
 domain: meta
 tags: [status, dashboard, roadmap]
-summary: Single-page live operational state of the Baugr -> Verft -> Ivaldi -> Skidbladnir architectural redesign on branch design/v2 (Phase 3 COMPLETE; ready for Phase 4 4-repo initialization).
+summary: Single-page live operational state of the Baugr -> Verft -> Ivaldi -> Skidbladnir architectural redesign (Bottom-up design refinement in progress: L0 baugr v0.4.0 @ c42600d COMPLETE with 7/7 hermetic checks GREEN, 37 Lean 4 theorems 0 sorryAx incl. Event-Horizon Vertex Cut & List.Sublist budget_downward_closed, 500/500 channel-sharp DRT 0.20s 0 divergences, 0 runtime deps, ADR-0020 by-construction hardening & 4-law + Cap<R> unification, 16-page Typst paper; next: user push of baugr v0.4.0 + architecture GitHub backup repo, then rethink L1 verft bottom-up).
 ---
 
 <!-- abstract:start -->
 ## Executive Abstract
 
-Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`ivaldi`) -> Skidbladnir (`skidbladnir`)** ground-up architectural redesign on branch `design/v2`. **Current Phase**: **Phase 3 COMPLETE (`ADR-0002`..`ADR-0017`, ALL 13 assumptions resolved, `W2.2` formal capstone 8/8 checks GREEN closing `F-1`–`F-6` with 54 Lean 4 theorems, `514/514` DRT, falsifiable Quint/TLC + temporal liveness, 12/12 adversarial attacks blocked, and 0 cross-layer/cross-host cache busts) -> Ready for Phase 4 initialization of the 4 clean repos!**
+Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`ivaldi`) -> Skidbladnir (`skidbladnir`)** ground-up architectural redesign. **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.4.0 (`c42600d`, `ADR-0020`, `EXP-0020`) COMPLETE & VERIFIED (`7/7` hermetic checks GREEN, `#![no_std]` + `alloc`, `0` runtime deps, `37/37` Lean 4 theorems `0 sorryAx` incl. Topological Event-Horizon Vertex Cut, unconditional Law I, and `List.Sublist` `budget_downward_closed`, `500/500` channel-sharp DRT + `T7c` with `0` divergences in `0.20 s`, unified `Body<Spec<O>, Spec<U>>` + `BTreeSet<Obs<P>>`, compile-time `StaticUpperBound` / `DownwardClosedLaw`, 4 orthogonal laws + `Cap<R>`, 16-page Typst paper)**. Next: User push of `baugr` v0.4.0 + safeguarding `architecture/` in a GitHub repo, then step upward bottom-up to rethink **`verft` (L1)**.
 <!-- abstract:end -->
 
 # Redesign Program Status
 
-- **Active Branch**: `design/v2` (branched from `main` at `90c0b02`)
+- **Active Branch**: `main` across 4 clean repositories in `/home/lw/workspace/` (archiving `nixconf` post-cutover)
 - **Ecosystem Identity**: **`LW-54/baugr`** (L0 Promise Theory + SST) -> **`LW-54/verft`** (L1 minimal Nix/Linux realization + Unix tools) -> **`LW-54/ivaldi`** (L2 reusable agents) -> **`LW-54/skidbladnir`** (L3 personal fleet; archiving `nixconf` post-cutover) *(ratified in `ADR-0017`)*
-- **Current Phase**: **Phase 4 IN PROGRESS — Milestone 4.1 (`baugr v0.1.0`, `c6fce20`, `7/7` checks GREEN) COMPLETE -> Next: Milestone 4.2 (`LW-54/verft v0.1.0`) in `/home/lw/workspace/verft`!**
-- **Last Updated**: 2026-11-26
+- **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.4.0 COMPLETE (`c42600d`, `ADR-0020`, `EXP-0020`)**: Hardened `baugr` by construction across 8 rectifications (omitting exogenous `Cond::Premise(X)` to stay true to Burgess): unified `Body<Spec<O>, Spec<U>>` + deduplicated `BTreeSet<Obs<P>>`, recursive `visibleInterior` + autonomy-guarded `promiseDeps` proving Lean 4's Event-Horizon Vertex-Cut Theorem and unconditional Law I, channel-sharp `may_overlap`/`ruleCompat`, compile-time `StaticUpperBound::discharge<L: DownwardClosedLaw>` + `List.Sublist` `budget_downward_closed`, minimal 4-law basis + `Cap<R>` ($R^\top$), hardened `Hierarchy`/`SstGraph`/`lint()`/`resolve()`, **`37/37` zero-`sorryAx` Lean 4 theorems**, **`500/500` channel-sharp DRT (`0` divergences in `0.20 s`)**, **`7/7` hermetic flake checks GREEN**, and visually verified 16-page v0.4 Typst paper. **Next**: Push `baugr` v0.4.0 + safeguard `architecture/` on GitHub, then step upward bottom-up to rethink **`verft` (L1)**.
+- **Last Updated**: 2026-11-27
 
 ---
 
@@ -34,7 +34,7 @@ Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`i
 | **2A** | Foundational Decisions & Red-Team Synthesis | **Complete** | `RES-0003`..`RES-0011`, `EXP-0001`..`EXP-0004`, `ADR-0002`..`ADR-0006` (`ADR-0001` superseded), `spec/FOUNDATION.md` |
 | **2B** | Formal Mathematical Specification, Rival-Theory Audit & Production Verification | **Complete** | `RES-0012`..`RES-0013`, `EXP-0005` (v0.2), `ADR-0007`, **`PAPER-FOUNDATION` v2.0**, `architecture/formal/` |
 | **3** | Concrete Realization, Risk Burn-Down, Formal Capstone & 4-Repo Synthesis | **Complete** | **3A** (`ADR-0008`..`ADR-0010`) + `W1` (`EXP-0009`) + **3B** (`ADR-0011`..`ADR-0013`) + **3C** (`ADR-0014`..`ADR-0016`) + **3D** (`RES-0024`, `RES-0025`, `EXP-0015` `W2.2`, **`ADR-0017`** — 8/8 checks GREEN, 54 Lean theorems, `F-1`–`F-6` closed!) |
-| **4** | Four-Repo Implementation (`baugr` -> `verft` -> `ivaldi` -> `skidbladnir`) & `M1-Sunset` Cutover | **In Progress** | **4.1 `baugr v0.1.0` DONE (`c6fce20`, `7/7` checks GREEN)** -> **4.2 `verft` (Next)** -> 4.3 `ivaldi` -> 4.4 `skidbladnir` + live cutover -> archive `nixconf` |
+| **4** | Four-Repo Implementation (`baugr` -> `verft` -> `ivaldi` -> `skidbladnir`) & `M1-Sunset` Cutover | **Repos Done (`30/30` GREEN)** | **4.1 `baugr` (`c6fce20`, `7/7`)** -> **4.2 `verft` (`b7bf8cb`, `8/8`)** -> **4.3 `ivaldi` (`9066a24`, `8/8`, `EXP-0016`)** -> **4.4 `skidbladnir` (`d09980d`, `7/7`, `SES-0005`)** -> Next: `M1-Sunset` live cutover -> archive `nixconf` |
 
 ---
 
@@ -74,7 +74,7 @@ Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`i
 
 ## Assumptions Tracker Snapshot
 - Total logged: **13** (`A-001` .. `A-013`)
-- Validated: **10** (`A-001`, `A-002`, `A-003`, `A-004`, `A-005`, `A-007`, `A-009`, `A-011`, `A-012`, `A-013`)
-- Experimenting: **2** (`A-006`, `A-008` — queued for Phase 4 QEMU runtime/fault-injection tests)
-- Unverified: **0** *(ALL 13 assumptions resolved!)*
+- Validated: **12** (`A-001`, `A-002`, `A-003`, `A-004`, `A-005`, **`A-006`**, `A-007`, **`A-008`**, `A-009`, `A-011`, `A-012`, `A-013` — `A-006` & `A-008` empirically closed via KVM QEMU fault-injection in `EXP-0016`!)
+- Experimenting: **0** *(ALL 13 assumptions empirically closed!)*
+- Unverified: **0**
 - Falsified: **1** (`A-010` — v1 `Alloy + Grafana` Pareto assumption disproven by `EXP-0011..0013` and replaced by `ADR-0015`)
