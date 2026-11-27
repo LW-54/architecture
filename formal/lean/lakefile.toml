@@ -1,0 +1,10 @@
+name = "nixconf-formal"
+version = "0.2.0"
+defaultTargets = ["Nixconf", "nixconf-oracle"]
+
+[[lean_lib]]
+name = "Nixconf"
+
+[[lean_exe]]
+name = "nixconf-oracle"
+root = "Nixconf.Oracle.Main"
