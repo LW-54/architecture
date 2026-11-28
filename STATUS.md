@@ -4,24 +4,24 @@ title: Redesign Program Live Status Dashboard
 type: status
 status: active
 created: 2026-11-23
-updated: 2026-11-27
+updated: 2026-11-28
 domain: meta
 tags: [status, dashboard, roadmap]
-summary: Single-page live operational state of the Baugr -> Verft -> Ivaldi -> Skidbladnir architectural redesign (Bottom-up design refinement in progress: L0 baugr v0.5.0 @ ececfa6 COMPLETE with unified 2-atom Obs, flat 3-variant counting Cond, exact 4-tuple promise + 3-variant Spec, Scope::Default|Explicit, O(1) Opaque-Chamber Theorem, 31/31 Lean 4 theorems 0 sorryAx, machine-checked oracle tabulation, 500/500 DRT in 0.21s 0 divergences, 7/7 hermetic checks GREEN, visually verified 15-page paper, ADR-0022/RES-0030/EXP-0023; next: Phase 2 research & benchmarks on zero-heap no_alloc, API ergonomics, rustc/LLVM compile-time optimization, and metaprogramming).
+summary: Single-page live operational state of the Baugr -> Verft -> Ivaldi -> Skidbladnir architectural redesign (Bottom-up design refinement in progress: L0 baugr v0.6.0 @ 0923a0d COMPLETE with central trait Promise, Polarity::{Plus, Minus}, plain BTreeSet target/scope, zero BodyAlgebra/Cond/Obs/Spec DSL, arbitrary non-boolean Assessment V, one uniform canObserve law, pure F1 acyclic stratification, PromiseGraph + Containment, -4,331 net LOC, 25/25 zero-sorryAx Lean 4 theorems over arbitrary V, 500/500 non-boolean DRT in 0.42s 0 divergences, 7/7 hermetic checks GREEN, visually verified 13-page paper, ADR-0023/RES-0031/EXP-0024; next: Phase 2 local optimizations — arenas/IDs, zero-heap no_alloc, rustc/LLVM compile-time optimization, and metaprogramming).
 ---
 
 <!-- abstract:start -->
 ## Executive Abstract
 
-Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`ivaldi`) -> Skidbladnir (`skidbladnir`)** ground-up architectural redesign. **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.5.0 (`ececfa6`, `ADR-0022`, `RES-0030`, `EXP-0023`) THEORY FINALIZED & VERIFIED (exact 4-tuple promises + unified 3-variant `Spec`, 2 irreducible `Obs` primitives, flat 3-variant counting `Cond` w/ multi-channel quorums & tight zero-phantom-edge `condDeps`, `Scope::Default | Explicit`, constructive $O(1)$ Opaque-Chamber Theorem, `7/7` hermetic checks GREEN, `#![no_std]` + `alloc`, `0` runtime deps, `31/31` Lean 4 theorems `0 sorryAx`, `500/500` Rust↔Lean DRT in `0.21 s` with `0` divergences, visually verified 15-page Typst paper)**. Next: **Phase 2** — empirical research & benchmarks on **zero-heap (`no_alloc`), API ergonomics, `rustc`/LLVM compile-time optimization, and metaprogramming** for `baugr` v0.5.0, then step upward to rethink **`verft` (L1)**.
+Live status dashboard for the **Baugr (`baugr`) -> Verft (`verft`) -> Ivaldi (`ivaldi`) -> Skidbladnir (`skidbladnir`)** ground-up architectural redesign. **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.6.0 (`0923a0d`, `ADR-0023`, `RES-0031`, `EXP-0024`, `-4,331` net LOC) BASE MATHEMATICAL MODEL SEALED & VERIFIED (central `trait Promise`, `Polarity::{Plus, Minus}`, plain `BTreeSet` `target`/`scope`, zero central `BodyAlgebra` / embedded condition DSL / `Box<dyn>` / forced IDs, arbitrary subjective `Assessment` $V$, uniform `canObserve = inScope && noOpaqueWall`, pure acyclic F1 stratification with zero closed timelike curves, `PromiseGraph` + `Containment`, `7/7` hermetic checks GREEN, `#![no_std]` + `alloc`, `0` runtime deps, `25/25` Lean 4 theorems `0 sorryAx` over arbitrary $V$, `500/500` non-boolean Rust↔Lean DRT in `0.42 s` with `0` divergences, visually verified 13-page Typst paper)**. Next: **Phase 2** — local performance optimizations (**arenas/IDs, bitset scopes, zero-heap `no_alloc`, `rustc`/LLVM compile-time optimization, and metaprogramming**) cleanly behind the v0.6.0 base model, then step upward to rethink **`verft` (L1)**.
 <!-- abstract:end -->
 
 # Redesign Program Status
 
 - **Active Branch**: `main` across 4 clean repositories in `/home/lw/workspace/` (archiving `nixconf` post-cutover)
 - **Ecosystem Identity**: **`LW-54/baugr`** (L0 Promise Theory + SST) -> **`LW-54/verft`** (L1 minimal Nix/Linux realization + Unix tools) -> **`LW-54/ivaldi`** (L2 reusable agents) -> **`LW-54/skidbladnir`** (L3 personal fleet; archiving `nixconf` post-cutover) *(ratified in `ADR-0017`)*
-- **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.5.0 Unified Minimal Theory SEALED (`ececfa6`, `ADR-0022`, `RES-0030`, `EXP-0023`) → Entering Phase 2 (`no_alloc` / Compile-Time Optimization / Metaprogramming Research)**: Finalized and hermetically verified `baugr` v0.5.0 (`31/31` zero-`sorryAx` Lean 4 theorems incl. constructive $O(1)$ Opaque-Chamber Equivalence, machine-checked oracle tabulation, `500/500` DRT in `0.21 s`, `7/7` Nix flake checks GREEN, 15-page paper); ready to run Phase 2 empirical zero-heap + compile-time optimization + metaprogramming experiments.
-- **Last Updated**: 2026-11-27
+- **Current Phase**: **Bottom-Up Design & Implementation Refinement — L0 `baugr` v0.6.0 Promise-Centric Minimal Model SEALED (`0923a0d`, `ADR-0023`, `RES-0031`, `EXP-0024`) → Entering Phase 2 (Local Optimization: Arenas, `no_alloc`, Compile-Time Specialization & Metaprogramming)**: Rebuilt and hermetically verified `baugr` v0.6.0 (`-4,331` net LOC, `25/25` zero-`sorryAx` Lean 4 theorems over arbitrary $V$, `500/500` non-boolean DRT in `0.42 s`, `7/7` Nix flake checks GREEN, visually verified 13-page paper); ready for Phase 2 local optimization experiments.
+- **Last Updated**: 2026-11-28
 
 ---
 
